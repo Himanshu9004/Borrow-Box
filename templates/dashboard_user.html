@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="dashboard fade-in">
+  <aside class="sidebar glass-card">
+    <h2>Welcome, {{ session_user.full_name }}</h2>
+    <p class="tiny">Role: User</p>
+    <button class="side-btn active" data-panel="itemsPanel">Borrow Items</button>
+    <button class="side-btn" data-panel="listItemPanel">List My Item</button>
+    <button class="side-btn" data-panel="myItemsPanel">My Listed Items</button>
+    <button class="side-btn" data-panel="borrowReqPanel">Private Rented Items</button>
+    <button class="side-btn" data-panel="workersPanel">Hire Workers</button>
+    <button class="side-btn" data-panel="myReqPanel">Active Requests</button>
+    <button class="side-btn" data-panel="historyPanel">Request History</button>
+    <button class="side-btn" data-panel="analyticsPanel">Analytics</button>
+    <button class="side-btn danger" onclick="logoutUser()">Logout</button>
+  </aside>
+
+  <main class="content">
+    <section id="itemsPanel" class="panel active glass-card">
+      <h3>Smart Item Borrowing (2 KM)</h3>
+      <div class="toolbar">
+        <button class="animated-btn" onclick="loadItems()">Load Nearby Items</button>
+      </div>
+      <div id="itemsList" class="grid"></div>
+    </section>
+
+    <section id="listItemPanel" class="panel glass-card">
+      <h3>List Item For Neighbors</h3>
+      <p class="sub">Add your item with image and rent details so others can borrow it.</p>
+
+      <div class="form-grid">
+        <div>
+          <label for="itemName">Item Name</label>
+          <input id="itemName" type="text" placeholder="e.g. Mixer Grinder" />
+        </div>
+        <div>
+          <label for="itemCategory">Category</label>
+          <input id="itemCategory" type="text" placeholder="e.g. Kitchen" />
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div>
+          <label for="itemPrice">Rent Per Day (INR)</label>
+          <input id="itemPrice" type="number" min="1" step="1" placeholder="e.g. 250" />
+        </div>
+        <div>
+          <label for="itemCondition">Item Condition</label>
+          <select id="itemCondition" aria-label="Item condition" title="Item condition">
+            <option value="Like New">Like New</option>
+            <option value="Good">Good</option>
+            <option value="Used">Used</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="itemDescription">Description</label>
+      <textarea id="itemDescription" placeholder="Short details about usage rules, brand, accessories, etc."></textarea>
+
+      <div class="location-row">
+        <div>
+          <label for="itemLat">Latitude</label>
+          <input id="itemLat" type="number" step="any" placeholder="Latitude" />
+        </div>
+        <div>
+          <label for="itemLng">Longitude</label>
+          <input id="itemLng" type="number" step="any" placeholder="Longitude" />
+        </div>
+      </div>
+
+      <label for="itemImage">Item Image</label>
+      <input id="itemImage" type="file" accept="image/*" />
+
+      <div class="toolbar">
+        <button class="animated-btn ghost" onclick="detectLocation('itemLat','itemLng')">Auto Detect Location</button>
+        <button class="animated-btn" onclick="createItemListing()">Publish Item</button>
+      </div>
+
+      <div class="message" id="itemCreateMessage"></div>
+    </section>
+
+    <section id="myItemsPanel" class="panel glass-card">
+      <h3>My Listed Items</h3>
+      <p class="sub">Yahan aapke khud ke listed items dikhte hain. Zarurat na ho to delete kar sakte hain.</p>
+      <button class="animated-btn" onclick="loadMyItems()">Refresh My Items</button>
+      <div id="myItemsList" class="grid"></div>
+    </section>
+
+    <section id="workersPanel" class="panel glass-card">
+      <h3>Professional Workers (10 KM)</h3>
+      <div class="toolbar">
+        <input id="skillFilter" type="text" placeholder="Skill filter (optional)" />
+        <button class="animated-btn" onclick="loadWorkers()">Find Workers</button>
+      </div>
+      <div id="workersList" class="grid"></div>
+    </section>
+
+    <section id="borrowReqPanel" class="panel glass-card">
+      <h3>Private Rented Items + AI Damage Verification</h3>
+      <p class="sub">Ye page sirf lender aur borrower ke liye hai. Yahin buy chat bhi available hogi.</p>
+      <button class="animated-btn" onclick="loadBorrowRequests()">Refresh Borrow Requests</button>
+      <div id="borrowReqList" class="grid"></div>
+    </section>
+
+    <section id="myReqPanel" class="panel glass-card">
+      <h3>My Active Worker Requests</h3>
+      <button class="animated-btn" onclick="loadMyWorkerRequests()">Refresh Requests</button>
+      <div id="myWorkerReqList" class="grid"></div>
+    </section>
+
+    <section id="historyPanel" class="panel glass-card">
+      <h3>Completed Request History</h3>
+      <button class="animated-btn" onclick="loadMyWorkerHistory()">Refresh History</button>
+      <div id="myWorkerHistoryList" class="grid"></div>
+    </section>
+
+    <section id="analyticsPanel" class="panel glass-card">
+      <h3>Analytics & AI Layer</h3>
+      <button class="animated-btn" onclick="loadAnalytics()">Refresh Analytics</button>
+      <div class="analytics-grid">
+        <div class="chart-card"><canvas id="heatmapChart"></canvas></div>
+        <div class="chart-card"><canvas id="itemDemandChart"></canvas></div>
+        <div class="chart-card"><canvas id="workerBusyChart"></canvas></div>
+        <div class="chart-card"><canvas id="trendChart"></canvas></div>
+      </div>
+      <p id="predictionText" class="prediction"></p>
+    </section>
+  </main>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Neighborhood Borrowing & Service System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css', v='2') }}" />
+</head>
+<body>
+  <div class="page-loader" id="pageLoader"><div class="spinner"></div></div>
+  {% block content %}{% endblock %}
+  <script>
+    globalThis.APP_ROUTES = {
+      home: "{{ url_for('home') }}",
+      auth: "{{ url_for('auth_router') }}",
+      login: "{{ url_for('login_page') }}",
+      register: "{{ url_for('register_page') }}",
+      userDashboard: "{{ url_for('user_dashboard') }}",
+      workerDashboard: "{{ url_for('worker_dashboard') }}"
+    };
+  </script>
+  <script src="{{ url_for('static', filename='js/app.js', v='2') }}"></script>
+</body>
+</html>

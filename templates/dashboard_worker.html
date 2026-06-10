@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="dashboard fade-in">
+  <aside class="sidebar glass-card">
+    <h2>Welcome, {{ session_user.full_name }}</h2>
+    <p class="tiny">Role: Worker</p>
+    <button class="side-btn active" data-panel="incomingPanel">Incoming Requests</button>
+    <button class="side-btn" data-panel="historyPanel">Work History</button>
+    <button class="side-btn danger" onclick="logoutUser()">Logout</button>
+  </aside>
+
+  <main class="content">
+    <section id="incomingPanel" class="panel active glass-card">
+      <h3>Active Service Requests</h3>
+      <button class="animated-btn" onclick="loadWorkerIncoming()">Refresh</button>
+      <div id="incomingReqList" class="grid"></div>
+    </section>
+
+    <section id="historyPanel" class="panel glass-card">
+      <h3>Completed Work History</h3>
+      <button class="animated-btn" onclick="loadWorkerHistory()">Refresh History</button>
+      <div id="workerHistoryList" class="grid"></div>
+    </section>
+  </main>
+</div>
+{% endblock %}

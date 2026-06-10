@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="auth-page fade-in">
+  <div class="glass-card auth-card slide-up">
+    <h1>Smart Neighborhood Borrowing & Service</h1>
+    <p class="sub">Choose your action to continue</p>
+    <a class="animated-btn" href="{{ url_for('login_page') }}">Go to Login</a>
+    <a class="animated-btn ghost" href="{{ url_for('register_page') }}">Go to Registration</a>
+  </div>
+</div>
+{% endblock %}

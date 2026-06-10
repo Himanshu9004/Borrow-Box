@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="auth-page fade-in">
+  <div class="glass-card auth-card slide-up">
+    <h1>Login</h1>
+    <p class="sub">Mobile OTP Login</p>
+
+    <label for="loginMobile">Mobile Number</label>
+    <input id="loginMobile" type="text" maxlength="10" placeholder="Enter 10-digit mobile" />
+    <button class="animated-btn" onclick="requestOtp()">Request OTP</button>
+
+    <label for="loginOtp">OTP</label>
+    <input id="loginOtp" type="password" maxlength="4" placeholder="Enter OTP" />
+    <button class="animated-btn" onclick="verifyOtp()">Login</button>
+
+    <div class="message" id="authMessage"></div>
+    <p class="sub">New user/worker? <a class="text-link" href="{{ url_for('register_page') }}">Create account</a></p>
+  </div>
+</div>
+{% endblock %}
