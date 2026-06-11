@@ -121,20 +121,20 @@ All use OTP: `5555`
 - Dummy data and indexes are inserted automatically at startup.
 
 Team Member
-Leader/Backend Developer/QA Engineer:- Himanshu Kumawat 
-Git hub:-https://github.com/Himanshu9004
+Leader/Backend Developer/QA Engineer:- Himanshu Kumawat ||
+Git hub:-https://github.com/Himanshu9004     ||
 Email:-himanshuk2706@gmail.com 
 
-Frontend Developer/QA Engineer: Sudeep Bajani 
-Git hub:-
+Frontend Developer/QA Engineer: Sudeep Bajani ||
+Git hub:- ||
 Email:-
 
-Documentation Lead/QA Engineer:- Hemant Rathor
-Git hub:-
+Documentation Lead/QA Engineer:- Hemant Rathor    ||
+Git hub:-    ||
 Email:-
 
-Database Manager:-Shivam Jangid
-Git hub:-
+Database Manager:-Shivam Jangid      ||
+Git hub:-    ||
 Email:-
 
 
