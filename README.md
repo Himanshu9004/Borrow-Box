@@ -134,7 +134,7 @@ Git hub:-    ||
 Email:-
 
 Database Manager:-Shivam Jangid      ||
-Git hub:-    ||
-Email:-
+Git hub:-https://github.com/shivamjangid-8    ||
+Email:-shivamjangidmau@gmail.com
 
 
